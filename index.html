@@ -5,24 +5,58 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MOU, My Virtual Assistant</title>
     <link rel="icon" href="vector-illustration-brain-ai-icon-600nw-2301861135.webp">
-    <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@100..1000&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@100..1000&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>  
-    <section class="main">
-        <img class="ai-girl" src="ai-assistant.png" alt="">
-        <h1>I'm <span class="name">MOU</span>, Your <span class="job">Virtual Assistant</span></h1>
-        <button id="content"><i class="fa-solid fa-microphone-lines"></i> &nbsp Click To Talk</button>
-        <div>
-            <img class="voice" src="voice.gif" alt="">
-            <p>listening</p>
-        </div>
-    </section>
+<body>
+    <header class="topbar">
+        <span class="brand"><span class="dot"></span>MOU <small>online</small></span>
+        <span class="clock" id="clock"></span>
+    </header>
 
+    <main class="main">
+        <div class="avatar">
+            <span class="ring"></span>
+            <img class="ai-girl" src="ai-assistant.png" alt="MOU, the virtual assistant">
+        </div>
+        <h1>I'm <span class="name">MOU</span>, Your <span class="job">Virtual Assistant</span></h1>
+
+        <div class="panel" aria-live="polite">
+            <p class="status" id="status">Click the mic and tell me what you need</p>
+            <p class="reply" id="reply" hidden>
+                <span class="bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                <span id="reply-text"></span>
+            </p>
+            <a class="more" id="more" target="_blank" rel="noopener" hidden></a>
+        </div>
+
+        <div class="input-row">
+            <div class="controls">
+                <button class="talk" id="talk" type="button"><i class="fa-solid fa-microphone-lines"></i> Click To Talk</button>
+                <button class="listening" id="listening" type="button" aria-label="Stop listening">
+                    <img class="voice" src="voice.gif" alt="">
+                    <span>listening</span>
+                </button>
+            </div>
+
+            <form class="type" id="type-form">
+                <input id="type-input" type="text" placeholder="Or type your message..." autocomplete="off" aria-label="Type your message">
+                <button class="send" type="submit" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+        </div>
+
+        <div class="commands"aria-label="Things you can say">
+            <button class="chip" type="button" data-command="open youtube"><i class="fa-brands fa-youtube"></i>Open YouTube</button>
+            <button class="chip" type="button" data-command="open google"><i class="fa-brands fa-google"></i>Open Google</button>
+            <button class="chip" type="button" data-command="what is the time"><i class="fa-regular fa-clock"></i>What's the time?</button>
+            <button class="chip" type="button" data-command="what is the date"><i class="fa-regular fa-calendar"></i>Today's date</button>
+            <button class="chip" type="button" data-command="what is artificial intelligence"><i class="fa-solid fa-magnifying-glass"></i>What is AI?</button>
+            <button class="chip" type="button" data-command="who are you"><i class="fa-solid fa-robot"></i>Who are you?</button>
+        </div>
+    </main>
 
     <script src="script.js"></script>
 </body>
